@@ -1,0 +1,180 @@
+/* THE FEEDING TEMPLE · 沉浸式仪式空间层
+   叠加在原直播间之上：GATE 山门 / RELIC 神像 / 大殿框景 / 欲望阶段 / VOID 终局 */
+
+/* ---------- 全局基调压暗 ---------- */
+html.temple body{background:#050404}
+html.temple{--bg:#050404}
+html.temple #creepy-bg{transition:opacity 3s ease}
+html.temple-gate #creepy-bg,html.temple-relic #creepy-bg{opacity:0!important}
+
+/* ---------- 通用仪式过场层 ---------- */
+.temple-layer{position:fixed;inset:0;z-index:60;background:#000;overflow:hidden;
+ opacity:1;transition:opacity 1.6s ease}
+.temple-layer.gone{opacity:0;pointer-events:none}
+.temple-layer[hidden]{display:none}
+.temple-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ filter:saturate(.92) brightness(.9)}
+.temple-shade{position:absolute;inset:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 50% 46%,transparent 34%,rgba(0,0,0,.62) 82%,rgba(0,0,0,.92) 100%),
+  linear-gradient(to top,rgba(0,0,0,.78),transparent 34%),
+  linear-gradient(to bottom,rgba(0,0,0,.66),transparent 26%)}
+.temple-grain{position:absolute;inset:-100%;pointer-events:none;opacity:.05;
+ background-image:repeating-conic-gradient(#fff 0 .0001%,transparent 0 .0002%);
+ animation:temple-grain 1.1s steps(4) infinite}
+@keyframes temple-grain{
+ 0%{transform:translate(0,0)}25%{transform:translate(-2%,1.4%)}
+ 50%{transform:translate(1.6%,-1.2%)}75%{transform:translate(-1.2%,-2%)}100%{transform:translate(0,0)}}
+
+/* ---------- GATE 山门 ---------- */
+#temple-gate .temple-video{transform:scale(1.12);animation:gate-push 26s ease-out forwards}
+@keyframes gate-push{from{transform:scale(1.12) translateY(1.2%)}to{transform:scale(1.0) translateY(0)}}
+#temple-gate .gate-veil{position:absolute;inset:0;background:#000;
+ animation:gate-veil 5.2s ease-out forwards;pointer-events:none}
+@keyframes gate-veil{0%,18%{opacity:1}100%{opacity:0}}
+.gate-center{position:absolute;inset:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:flex-end;padding-bottom:9vh;text-align:center;gap:0}
+.gate-kicker{font:400 11px/1 var(--sans);letter-spacing:.62em;text-indent:.62em;
+ color:#8d8578;opacity:0;animation:temple-rise 2.4s ease 2.8s forwards}
+.gate-title{margin:.9rem 0 0;font:400 clamp(30px,4.6vw,58px)/1.12 var(--serif);
+ letter-spacing:.3em;text-indent:.3em;color:#e8ddc8;
+ text-shadow:0 0 34px rgba(190,40,40,.35);
+ opacity:0;animation:temple-rise 3s ease 3.4s forwards}
+.gate-sub{margin:.85rem 0 0;font:400 clamp(13px,1.4vw,17px)/1 var(--serif);
+ letter-spacing:.9em;text-indent:.9em;color:#b3a48c;
+ opacity:0;animation:temple-rise 2.6s ease 4.2s forwards}
+.gate-enter{margin-top:3.2rem;padding:.95em 3.4em;background:transparent;
+ border:1px solid #6e5c42;color:#d9c9a8;font:400 13px/1 var(--sans);
+ letter-spacing:.5em;text-indent:.5em;cursor:pointer;position:relative;
+ opacity:0;animation:temple-rise 2.4s ease 5.4s forwards;
+ transition:border-color .5s,color .5s,box-shadow .5s,background .5s}
+.gate-enter:hover,.gate-enter:focus-visible{border-color:#c9973f;color:#ffe1a0;
+ background:rgba(120,60,20,.12);box-shadow:0 0 32px rgba(201,151,63,.22),inset 0 0 18px rgba(201,151,63,.08)}
+.gate-note{margin-top:1.6rem;font-size:10px;letter-spacing:.3em;text-indent:.3em;color:#5f574b;
+ opacity:0;animation:temple-rise 2.4s ease 6.2s forwards}
+@keyframes temple-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gate-skip{position:absolute;top:22px;right:26px;background:none;border:none;
+ color:#6a6154;font-size:11px;letter-spacing:.24em;cursor:pointer;padding:8px;
+ opacity:0;animation:temple-rise 2s ease 6.5s forwards}
+.gate-skip:hover{color:#b3a48c}
+
+/* ---------- RELIC 过场：用户喉腔视频（原样全屏，不做压暗/推镜） ---------- */
+#temple-relic .temple-video{filter:none;transform:none;animation:none}
+#temple-relic .temple-shade{display:none}
+.relic-skip{position:absolute;right:26px;bottom:64px;z-index:3;background:rgba(10,8,8,.42);
+ border:1px solid rgba(180,160,130,.28);color:#b3a48c;font-size:11px;letter-spacing:.24em;
+ cursor:pointer;padding:9px 16px;border-radius:2px;backdrop-filter:blur(4px);
+ opacity:0;animation:temple-rise 1.2s ease 1.8s forwards}
+.relic-skip:hover{color:#e8dcc4;border-color:rgba(220,200,160,.5)}
+html.temple-still .relic-skip{animation:none;opacity:1}
+
+/* ---------- 声音开关 ---------- */
+#temple-sound{position:fixed;left:22px;bottom:20px;z-index:90;background:rgba(10,8,8,.5);
+ border:1px solid rgba(180,160,130,.28);color:#b3a48c;font-size:11px;letter-spacing:.22em;
+ cursor:pointer;padding:9px 14px;border-radius:2px;backdrop-filter:blur(4px)}
+#temple-sound:hover{color:#e8dcc4;border-color:rgba(220,200,160,.5)}
+#temple-sound.off{color:#6a6154;border-color:rgba(120,110,95,.2)}
+
+/* ---------- 大殿框景（LIVE 阶段的建筑纵深） ---------- */
+#temple-frame{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
+ transition:opacity 3.2s ease}
+html.temple-live #temple-frame{opacity:1}
+#temple-frame .frame-video{position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;opacity:.34;filter:saturate(.85) brightness(.62);
+ mask:radial-gradient(ellipse at 50% 52%,transparent 30%,#000 74%);
+ -webkit-mask:radial-gradient(ellipse at 50% 52%,transparent 30%,#000 74%)}
+#temple-frame .frame-vignette{position:absolute;inset:0;
+ background:radial-gradient(ellipse at 50% 50%,transparent 46%,rgba(0,0,0,.55) 100%)}
+/* 阶段染色：随欲望升级从金到血 */
+#temple-frame .frame-tint{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.5;
+ background:radial-gradient(ellipse at 50% 40%,rgba(120,84,30,.4),transparent 70%);
+ transition:background 3s ease}
+html[data-temple-stage="feeding"] #temple-frame .frame-tint{
+ background:radial-gradient(ellipse at 50% 40%,rgba(190,120,30,.5),transparent 72%)}
+html[data-temple-stage="addiction"] #temple-frame .frame-tint{
+ background:radial-gradient(ellipse at 50% 44%,rgba(160,30,30,.5),transparent 72%)}
+html[data-temple-stage="devouring"] #temple-frame .frame-tint{
+ background:radial-gradient(ellipse at 50% 46%,rgba(200,12,24,.62),transparent 76%)}
+html[data-temple-stage="devouring"] #temple-frame .frame-video{opacity:.46;filter:saturate(1.1) brightness(.7)}
+
+/* ---------- 空间导航（左侧竖排） ---------- */
+#temple-nav{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:40;
+ display:none;flex-direction:column;gap:26px;pointer-events:none}
+html.temple-live #temple-nav{display:flex}
+#temple-nav .tnode{display:flex;align-items:center;gap:10px;
+ writing-mode:vertical-rl;font-size:10px;letter-spacing:.34em;color:#544c40;
+ transition:color 1.2s ease}
+#temple-nav .tnode i{width:5px;height:5px;border-radius:50%;background:#3a332a;
+ writing-mode:horizontal-tb;transition:background 1.2s,box-shadow 1.2s}
+#temple-nav .tnode.on{color:#cdbd9d}
+#temple-nav .tnode.on i{background:#c9973f;box-shadow:0 0 10px rgba(201,151,63,.8)}
+html[data-temple-stage="devouring"] #temple-nav .tnode.on i{background:#ff2d3d;
+ box-shadow:0 0 12px rgba(255,45,61,.9)}
+
+/* ---------- 欲望阶段横幅（顶部细字） ---------- */
+#temple-stage{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;
+ font-size:10px;letter-spacing:.58em;text-indent:.58em;color:#6b5f4c;
+ display:none;pointer-events:none;transition:color 2s ease}
+html.temple-live #temple-stage{display:block}
+html[data-temple-stage="addiction"] #temple-stage{color:#a4552e}
+html[data-temple-stage="devouring"] #temple-stage{color:#c22733}
+
+/* ---------- 供奉榜（右轨下方追加） ---------- */
+#temple-board{margin-top:14px;border-top:1px solid #ffffff14;padding-top:10px}
+#temple-board h3{margin:0 0 8px;font:400 11px/1 var(--sans);letter-spacing:.3em;
+ color:#8d8070;display:flex;align-items:center;gap:7px}
+#temple-board h3 svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+#temple-board ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#temple-board li{display:flex;justify-content:space-between;align-items:baseline;
+ font-size:11px;color:#a99c88;letter-spacing:.06em}
+#temple-board li b{font-weight:500;color:#d8c9ac}
+#temple-board li.me b{color:#ffe1a0}
+#temple-board li span{font-variant-numeric:tabular-nums;color:#7c7261;font-size:10px}
+#temple-board .board-empty{font-size:10px;color:#5f574b;letter-spacing:.2em}
+
+/* ---------- VOID 终局 ---------- */
+#temple-void{z-index:80;background:#000}
+#temple-void .temple-video{opacity:.5;filter:saturate(1.2) brightness(.6)}
+#temple-void .void-white{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ opacity:0;filter:grayscale(1) brightness(.7);transition:opacity 4s ease}
+#temple-void.white .void-white{opacity:.34}
+#temple-void.white .temple-video{opacity:0;transition:opacity 4s ease}
+.void-center{position:absolute;inset:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;gap:1.1rem}
+.void-line{font:400 clamp(17px,2.3vw,27px)/1.9 var(--serif);letter-spacing:.42em;
+ text-indent:.42em;color:#d8cdb8;opacity:0;transform:translateY(10px);
+ transition:opacity 2.6s ease,transform 2.6s ease}
+.void-line.show{opacity:1;transform:none}
+.void-line.dim{color:#7a7060;font-size:clamp(12px,1.4vw,15px)}
+.void-reenter{margin-top:2.6rem;padding:.9em 3em;background:transparent;
+ border:1px solid #4a4136;color:#9a8d76;font:400 12px/1 var(--sans);
+ letter-spacing:.5em;text-indent:.5em;cursor:pointer;opacity:0;
+ transition:opacity 2.4s ease,border-color .5s,color .5s}
+.void-reenter.show{opacity:1}
+.void-reenter:hover{border-color:#c9973f;color:#ffe1a0}
+
+/* ---------- 动效克制模式 ---------- */
+@media (prefers-reduced-motion:reduce){
+ .temple-grain{animation:none}
+ #temple-gate .temple-video,#temple-relic .temple-video{animation:none;transform:none}
+}
+html.temple-still .temple-grain{animation:none}
+html.temple-still #temple-gate .temple-video,html.temple-still #temple-relic .temple-video{animation:none;transform:none}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:900px){
+ #temple-nav{display:none!important}
+ .gate-title{letter-spacing:.18em;text-indent:.18em}
+ .gate-sub{letter-spacing:.5em;text-indent:.5em}
+}
+/* ---------- 恐怖反馈粒子（替换彩带爆炸） ---------- */
+.temple-smoke{position:fixed;z-index:55;pointer-events:none;border-radius:50%;
+ filter:blur(11px);will-change:transform,opacity}
+.temple-ember{position:fixed;z-index:55;pointer-events:none;border-radius:50%;
+ background:radial-gradient(circle,#ff6a3d 0,#a32318 55%,transparent 75%);
+ box-shadow:0 0 6px rgba(200,50,30,.7);will-change:transform,opacity}
+.temple-ember.ash{background:radial-gradient(circle,#9a8f7c 0,#4a4238 60%,transparent 78%);
+ box-shadow:none}
+/* 彼岸花瓣压暗：血红而非粉嫩 */
+html.temple .fly-petal{filter:saturate(.55) brightness(.62) sepia(.28) hue-rotate(-18deg)}
+/* 礼盒开箱不再彩带：保留盒体动画，粒子已由 templeSmoke 接管 */

@@ -1,0 +1,4 @@
+_original_media/
+_compressed/
+_*.png
+.playwright-cli/
